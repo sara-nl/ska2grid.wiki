@@ -119,6 +119,55 @@ SmpGranularity = 4;
 CPUNumber = 4;
 ```
 
+#### Simple creamce test
+
+Here is an example of direct job submission to the creamce with the `glite-` tools:
+
+* Inspect the example files [here](https://github.com/sara-nl/ska2grid/tree/master/ska_test). The `wrapper.sh` is a simple test that:
+
+    - checks the host info once the job lands on a worker node
+    - sends an email to the user that the job has successfully started
+    - transfers a few files from the dedicated Grid storage allocation to the worker node
+    - transfers a file from the worker node back to the Grid storage
+    - lists all final files and exits
+
+* Submit the job directly to the creamce:
+
+```sh
+glite-ce-job-submit -d -a -r creamce.gina.sara.nl:8443/cream-pbs-medium simple.jdl
+#https://creamce.gina.sara.nl:8443/CREAM867918616
+```
+
+* Check the job status:
+
+```sh
+glite-ce-job-status https://creamce.gina.sara.nl:8443/CREAM867918616
+#******  JobID=[https://creamce.gina.sara.nl:8443/CREAM867918616]
+#	Status        = [IDLE]
+
+glite-ce-job-status https://creamce.gina.sara.nl:8443/CREAM867918616
+#******  JobID=[https://creamce.gina.sara.nl:8443/CREAM867918616]
+#	Status        = [REALLY-RUNNING]
+
+$ glite-ce-job-status https://creamce.gina.sara.nl:8443/CREAM867918616
+#******  JobID=[https://creamce.gina.sara.nl:8443/CREAM867918616]
+#	Status        = [DONE-OK]
+#	ExitCode      = [0]
+```
+
+* Retrieve the job output:
+
+```sh
+glite-ce-job-output https://creamce.gina.sara.nl:8443/CREAM867918616
+#2018-05-11 14:43:24,091 INFO - For JobID [https://creamce.gina.sara.nl:8443/CREAM867918616] output will be stored in the dir ./creamce.gina.sara.nl_8443_CREAM867918616
+```
+
+* More logging info:
+
+```sh
+glite-ce-job-status -L 2 https://creamce.gina.sara.nl:8443/CREAM867918616
+```
+
 ## <a name="downtime"></a>Downtime notifications
 
 * Ongoing maintenance
@@ -127,7 +176,7 @@ You can lookup announcements for the current status of the Grid systems on the [
 
     Systems > System status > Grid: National e-Infrastructure Grid Maintenances
 
-Or go directly to the [Grid Downtimes link](http://web.grid.sara.nl/cgi-bin/eInfra.py)
+Or go directly to the [Grid Downtimes link](http://web.grid.sara.nl/cgi-bin/eInfra.py).
 
 * Upcoming maintenance
 
