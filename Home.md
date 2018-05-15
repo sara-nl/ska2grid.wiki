@@ -10,11 +10,12 @@
 
 ## <a name="intro"></a>Introduction
 
-The 'skatelescope.eu' VO has been configured on the following SURFsara Grid systems:
+The `skatelescope.eu` VO has been configured on the following SURFsara Grid systems:
 
-- dCache storage: srm.grid.sara.nl
-- Gina cluster: gina.sara.nl 
+- dCache storage: `srm.grid.sara.nl`
+- Gina cluster: `gina.sara.nl` 
 - CVMFS - the repo is mounted on the Gina cluster worker nodes
+- grid_UI: for proxy creation with `voms-proxy-init --voms skatelescope.eu`
 
 The WMS has not been configured to support the VO as the jobs will be submitted via the Dirac GridPP system.
 
@@ -22,7 +23,7 @@ The WMS has not been configured to support the VO as the jobs will be submitted 
 
 The backend of Grid storage at SURFsara is `dcache`. The storage element located at SURFsara is accessible from any Grid cluster or UI for storing and retrieving large amounts of data. It consists of magnetic tape storage and hard disk storage and both are addressed by a common file system. You can access the Grid storage with Grid storage clients, through interfaces that speak protocols like SRM, GridFTP, GSIdCap or Webdav.
 
-The `skatelescope.eu` VO allocation has `disk-only` allocation (no tape). The total is 200TB equally spread over four skatelescope.eu_writediskpools of 50TB each.
+The `skatelescope.eu` VO allocation has `disk-only` allocation (no tape). The total is 200TB equally spread over four skatelescope.eu_writediskpools of 50TB each. The storage can be accessed via the SRM and GridFTP interfaces.
 
 You can refer to your files on the Grid with two different ways depending on which storage client you use to manage your files:
 
@@ -78,7 +79,7 @@ gfal-rename gsiftp://gridftp.grid.sara.nl:2811/pnfs/grid.sara.nl/data/skatelesco
 
 ## <a name="jdl"></a>JDL requirements
 
-The 'skatelescope.eu' VO has been configured on the Gina compute cluster:
+The `skatelescope.eu` VO has been configured on the Gina compute cluster. The information is published on the BDII, see:
 
 ```sh
 lcg-infosites --vo skatelescope.eu ce | grep sara
@@ -87,8 +88,7 @@ lcg-infosites --vo skatelescope.eu ce | grep sara
    7104	    172	      2195	   1859	    336	creamce3.gina.sara.nl:8443/cream-pbs-medium
 ```   
 
-At the moment of writing only the medium queue is configured, but you can submit to all non system queues through the `creamce` or simply request to add other queues. The maximum walltime for jobs submitted to the
-medium queue is 36 hours.
+At the moment of writing only the medium queue is configured, but you can submit to all non system queues through the `creamce` or simply ask us to add other queues to your VO (e.g. short or long). The maximum walltime for jobs submitted to the medium queue is 36 hours.
 
 * The CE domains in case you use the parameter "other.GlueCEInfoHostName" are:
 
@@ -112,7 +112,7 @@ creamce.gina.sara.nl:8443/cream-pbs-medium
 Requirements=(RegExp("gina", other.GlueCEUniqueID));
 ```
 
-* To request high memory nodes you can request more cores counting on 8GB per requested core. There is no need to specify the CE requirements (GlueHostMainMemoryRAMSize) because it does not take any effect on the Gina cluster. For example, to request 32 GB of memory on Gina you need to specify 4 cores per job on the same node by adding the following lines  in the `.jdl`:
+* To request high memory nodes you can request more cores, just counting on 8GB per requested core. There is no need to specify the CE requirements (GlueHostMainMemoryRAMSize) because it does not take any effect on the Gina cluster. For example, to request 32 GB of memory on Gina you need to specify 4 cores per job on the same node by adding the following lines  in the `.jdl`:
 
 ```sh
 SmpGranularity = 4;
