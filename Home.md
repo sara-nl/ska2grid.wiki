@@ -127,6 +127,8 @@ You can lookup announcements for the current status of the Grid systems on the [
 
     Systems > System status > Grid: National e-Infrastructure Grid Maintenances
 
+Or go directly to the [Grid Downtimes link](http://web.grid.sara.nl/cgi-bin/eInfra.py)
+
 * Upcoming maintenance
 
 If you use want to receive notifications for upcoming downtimes and maintenances, you can create personal subscriptions to receive announcements tailored specifically for the Grid services and clusters. Create a subscription in this link (from a browser that your Grid certificate is installed): https://operations-portal.egi.eu/downtimes/subscription by using the following rule:
