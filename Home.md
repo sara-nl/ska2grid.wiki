@@ -15,7 +15,7 @@ The `skatelescope.eu` VO has been configured on the following SURFsara Grid syst
 - dCache storage: `srm.grid.sara.nl`
 - Gina cluster: `gina.sara.nl` 
 - CVMFS - the following repositories are mounted on the Gina cluster worker nodes:
-  - Ska software: `/cvmfs/skatelescope.eu/`
+  - SKA software: `/cvmfs/skatelescope.eu/`
   - Lofar software: `/cvmfs/softdrive.nl/lofar_sw/`
 - grid_UI: for proxy creation with `voms-proxy-init --voms skatelescope.eu`
 
